@@ -1,0 +1,7 @@
+parameters: 220385
+final_loss: 130.0330
+minutes: 0.5
+device: NVIDIA A100-SXM4-40GB
+test_neg_elbo: 130.4102
+test_recon: 106.2092
+test_kl: 24.2011

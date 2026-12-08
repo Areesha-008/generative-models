@@ -1,0 +1,4 @@
+parameters: 3173248
+final_loss: 0.006576
+minutes: 2.6
+device: NVIDIA L4

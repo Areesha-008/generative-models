@@ -1,0 +1,4 @@
+checks passed
+hidden patches per image: 48
+encoder 6 layers, decoder 2 layers
+classifier logits: (4, 10)

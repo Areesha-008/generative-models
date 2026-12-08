@@ -1,0 +1,4 @@
+parameters: 4028353
+final_loss: 0.023116
+minutes: 12.8
+device: NVIDIA A100-SXM4-40GB

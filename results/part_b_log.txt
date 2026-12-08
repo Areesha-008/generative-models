@@ -1,0 +1,38 @@
+device: cuda
+UHaT train (28328, 1, 28, 28) test (4747, 1, 28, 28) classes 40
+VAE parameters: 220385
+epoch  1  train 202.4 (recon 188.1 kl 14.24)  test 161.4
+epoch  2  train 156.8 (recon 137.9 kl 18.84)  test 151.3
+epoch  3  train 150.3 (recon 130.4 kl 19.88)  test 146.8
+epoch  4  train 146.4 (recon 125.9 kl 20.50)  test 144.2
+epoch  5  train 144.0 (recon 123.1 kl 20.89)  test 142.1
+epoch  6  train 142.4 (recon 121.1 kl 21.23)  test 140.9
+epoch  7  train 141.1 (recon 119.7 kl 21.48)  test 140.0
+epoch  8  train 140.1 (recon 118.4 kl 21.75)  test 139.3
+epoch  9  train 139.2 (recon 117.2 kl 22.00)  test 138.2
+epoch 10  train 138.5 (recon 116.2 kl 22.23)  test 137.5
+epoch 11  train 137.8 (recon 115.3 kl 22.44)  test 136.9
+epoch 12  train 137.1 (recon 114.4 kl 22.68)  test 136.3
+epoch 13  train 136.4 (recon 113.5 kl 22.96)  test 135.6
+epoch 14  train 135.8 (recon 112.7 kl 23.15)  test 135.3
+epoch 15  train 135.3 (recon 111.9 kl 23.33)  test 134.7
+epoch 16  train 134.7 (recon 111.1 kl 23.54)  test 134.2
+epoch 17  train 134.2 (recon 110.5 kl 23.72)  test 134.2
+epoch 18  train 133.7 (recon 109.8 kl 23.86)  test 133.3
+epoch 19  train 133.3 (recon 109.2 kl 24.03)  test 132.8
+epoch 20  train 132.9 (recon 108.7 kl 24.15)  test 132.7
+epoch 21  train 132.5 (recon 108.2 kl 24.29)  test 132.5
+epoch 22  train 132.2 (recon 107.8 kl 24.40)  test 132.2
+epoch 23  train 131.8 (recon 107.3 kl 24.52)  test 131.9
+epoch 24  train 131.5 (recon 106.8 kl 24.63)  test 131.6
+epoch 25  train 131.2 (recon 106.5 kl 24.73)  test 131.6
+epoch 26  train 131.0 (recon 106.1 kl 24.83)  test 131.3
+epoch 27  train 130.7 (recon 105.8 kl 24.91)  test 131.1
+epoch 28  train 130.4 (recon 105.5 kl 24.97)  test 130.9
+epoch 29  train 130.2 (recon 105.2 kl 25.01)  test 130.6
+epoch 30  train 130.0 (recon 104.9 kl 25.15)  test 130.4
+test negative ELBO 130.41 = recon 106.21 + KL 24.20 nats
+saved /content/generative-models/part_b_vae/checkpoints/vae.pt
+saved reconstructions (two rows of originals, then two rows of redraws)
+saved 64 samples from N(0, I)
+saved interpolation: hamza to alif

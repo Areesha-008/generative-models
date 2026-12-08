@@ -1,0 +1,10 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 4313.23it/s]
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 53/338 [00:00<00:00, 511.05it/s]Loading weights:  40%|████      | 136/338 [00:00<00:00, 678.70it/s]Loading weights:  65%|██████▍   | 219/338 [00:00<00:00, 738.87it/s]Loading weights:  87%|████████▋ | 294/338 [00:00<00:00, 743.06it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 752.79it/s]
+questions: 100
+rougeL_f: 0.2656
+citation_precision: 0.6364 (112/176)
+idk_rate: 0.1600
+answers_without_citation: 15
+
+saved rag_answers.jsonl, part_d_generation.txt, part_d_retrieval_failures.md, samples.md

@@ -1,0 +1,49 @@
+device: cuda | bf16 autocast: True
+pixel range: -1.0 1.0
+UHaT train (28328, 1, 28, 28) test (4747, 1, 28, 28) classes 40
+alpha_bar_T: 4.035830352222547e-05
+U-Net parameters: 4028353
+epoch  1  loss 0.1257  (47s)
+epoch  2  loss 0.0600  (65s)
+epoch  3  loss 0.0508  (83s)
+epoch  4  loss 0.0436  (102s)
+epoch  5  loss 0.0378  (120s)
+epoch  6  loss 0.0343  (139s)
+epoch  7  loss 0.0326  (158s)
+epoch  8  loss 0.0309  (176s)
+epoch  9  loss 0.0297  (195s)
+epoch 10  loss 0.0292  (213s)
+epoch 11  loss 0.0285  (231s)
+epoch 12  loss 0.0282  (250s)
+epoch 13  loss 0.0277  (268s)
+epoch 14  loss 0.0273  (287s)
+epoch 15  loss 0.0276  (305s)
+epoch 16  loss 0.0266  (324s)
+epoch 17  loss 0.0263  (342s)
+epoch 18  loss 0.0263  (360s)
+epoch 19  loss 0.0255  (379s)
+epoch 20  loss 0.0247  (397s)
+epoch 21  loss 0.0254  (416s)
+epoch 22  loss 0.0253  (434s)
+epoch 23  loss 0.0248  (452s)
+epoch 24  loss 0.0243  (471s)
+epoch 25  loss 0.0246  (489s)
+epoch 26  loss 0.0244  (508s)
+epoch 27  loss 0.0241  (526s)
+epoch 28  loss 0.0243  (545s)
+epoch 29  loss 0.0242  (564s)
+epoch 30  loss 0.0235  (582s)
+epoch 31  loss 0.0236  (601s)
+epoch 32  loss 0.0244  (619s)
+epoch 33  loss 0.0232  (638s)
+epoch 34  loss 0.0234  (656s)
+epoch 35  loss 0.0234  (675s)
+epoch 36  loss 0.0236  (693s)
+epoch 37  loss 0.0235  (712s)
+epoch 38  loss 0.0231  (730s)
+epoch 39  loss 0.0231  (749s)
+epoch 40  loss 0.0231  (767s)
+saved /content/generative-models/part_c_diffusion/checkpoints/unet.pt
+saved forward noising of alif
+saved 8 samples of each character
+saved denoising trajectory for hamza
