@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project overview 3D</title>
+<style>
+  :root {
+    --bg1: #070b1a;
+    --bg2: #131a3a;
+    --ink: #eef1ff;
+    --muted: #9aa3c7;
+    --a: #2dd4bf;   /* MAE */
+    --b: #a78bfa;   /* VAE */
+    --c: #fbbf24;   /* Diffusion */
+    --d: #f472b6;   /* RAG */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 1200px; overflow: hidden; }
+  body {
+    font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(900px 600px at 50% 62%, #24306b 0%, transparent 70%),
+      radial-gradient(500px 400px at 15% 10%, #1b2453 0%, transparent 70%),
+      linear-gradient(180deg, var(--bg1), var(--bg2));
+    position: relative;
+  }
+  .stars { position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1.2px 1.2px at 8% 20%, #fff8 50%, transparent 51%),
+      radial-gradient(1px 1px at 22% 8%, #fff6 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 85% 14%, #fff9 50%, transparent 51%),
+      radial-gradient(1px 1px at 70% 26%, #fff5 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 93% 40%, #fff6 50%, transparent 51%),
+      radial-gradient(1px 1px at 4% 55%, #fff5 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 12% 88%, #fff6 50%, transparent 51%),
+      radial-gradient(1px 1px at 90% 85%, #fff5 50%, transparent 51%),
+      radial-gradient(1px 1px at 50% 6%, #fff4 50%, transparent 51%);
+  }
+
+  header { position: absolute; top: 58px; left: 0; right: 0; text-align: center; z-index: 5; }
+  .kicker { font-size: 18px; letter-spacing: 6px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  h1 { font-size: 60px; line-height: 1.08; font-weight: 800; letter-spacing: -1.5px; margin-top: 14px; }
+  h1 span { background: linear-gradient(90deg, var(--a), var(--b) 40%, var(--c) 70%, var(--d)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { margin-top: 14px; font-size: 21px; color: var(--muted); }
+
+  /* ---------- 3D world ---------- */
+  .stage { position: absolute; left: 0; right: 0; top: 190px; height: 900px; perspective: 2600px; perspective-origin: 50% 20%; }
+  .world {
+    position: absolute; left: 50%; top: 50%;
+    width: 760px; height: 760px; margin: -380px 0 0 -380px;
+    transform-style: preserve-3d;
+    transform: rotateX(58deg) rotateZ(-45deg);
+  }
+  .base {
+    position: absolute; inset: 0; border-radius: 36px;
+    background:
+      linear-gradient(#ffffff0d 1px, transparent 1px) 0 0 / 38px 38px,
+      linear-gradient(90deg, #ffffff0d 1px, transparent 1px) 0 0 / 38px 38px,
+      linear-gradient(135deg, #1a2350, #0e1432);
+    box-shadow: 0 0 0 2px #3b4a8a66, 0 0 120px #4f63c955;
+    transform: translateZ(0);
+  }
+  .base-side { position: absolute; background: linear-gradient(#141b40, #0a0f26); }
+  .base-side.s { left: 0; top: 100%; width: 100%; height: 34px; transform-origin: top; transform: rotateX(-90deg); border-radius: 0 0 18px 18px; }
+  .base-side.e { top: 0; left: 100%; width: 34px; height: 100%; transform-origin: left; transform: rotateY(90deg); }
+
+  /* connection beams from the hub to each slab */
+  .beam { position: absolute; height: 6px; border-radius: 3px; transform-origin: 0 50%; transform: translateZ(2px); opacity: .95; }
+
+  .box { position: absolute; transform-style: preserve-3d; }
+  .box .top, .box .side { position: absolute; }
+  .box .top { inset: 0; border-radius: 10px; overflow: hidden; }
+  .box .side.s { left: 0; top: 100%; width: 100%; transform-origin: top; transform: rotateX(90deg); }
+  .box .side.e { top: 0; left: 100%; height: 100%; transform-origin: left; transform: rotateY(-90deg); }
+
+  .slab .top { border: 3px solid var(--col); box-shadow: 0 0 40px var(--col), inset 0 0 0 1px #ffffff22; background: #05070f; }
+  .slab .side { background: linear-gradient(180deg, color-mix(in srgb, var(--col) 70%, #000), color-mix(in srgb, var(--col) 25%, #000)); }
+
+  .glow { position: absolute; inset: -30px; border-radius: 30px; background: radial-gradient(closest-side, var(--col), transparent); opacity: .35; transform: translateZ(1px); }
+
+  /* image crops: set by inline style */
+  .crop { position: absolute; background-repeat: no-repeat; image-rendering: pixelated; }
+
+  /* billboards stand up and face the camera */
+  .bb { position: absolute; transform-style: preserve-3d; width: 0; height: 0; }
+  .bb > .card { position: absolute; left: 0; bottom: 0; transform: translateX(-50%); }
+  .bb { transform: var(--pos) rotateZ(45deg) rotateX(-58deg); }
+
+  .label { text-align: center; white-space: nowrap; }
+  .label .tag { display: inline-block; font-size: 15px; font-weight: 800; letter-spacing: 3px; color: #0a0d1c; background: var(--col); padding: 5px 12px; border-radius: 999px; }
+  .label .name { font-size: 31px; font-weight: 800; margin-top: 8px; letter-spacing: -.5px; text-shadow: 0 2px 16px #000c; }
+  .label .metric { font-size: 19px; color: #dfe4ff; margin-top: 4px; text-shadow: 0 2px 12px #000; }
+  .label .metric b { color: var(--col); font-size: 24px; }
+  .stem { width: 2px; height: 60px; margin: 8px auto 0; background: linear-gradient(var(--col), transparent); }
+
+  /* hub */
+  .hub .top, .hub .side { border-radius: 0; }
+  .hub .top { background: radial-gradient(circle at 40% 35%, #ffffff, #cfd6ff 45%, #8e9bea); border-radius: 0; box-shadow: 0 0 70px #b9c3ff; }
+  .hub .side { background: linear-gradient(#aab4f5, #4a56a8); }
+  .hub-label .name { font-size: 26px; }
+
+  /* RAG face */
+  .rag { position: absolute; inset: 0; padding: 18px; font-size: 13px; color: #e9ecff; background: linear-gradient(160deg, #1d0f22, #0b0a18); }
+  .rag .q { background: #ffffff14; border: 1px solid #ffffff2a; border-radius: 8px; padding: 9px 11px; font-weight: 700; font-size: 14px; }
+  .rag .row { display: flex; align-items: center; gap: 8px; margin-top: 11px; }
+  .rag .n { width: 22px; height: 22px; border-radius: 6px; background: var(--d); color: #1a0b16; font-weight: 800; display: grid; place-items: center; font-size: 12px; }
+  .rag .bar { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--d), #7c3aed); }
+  .rag .doc { flex: 1; height: 8px; border-radius: 4px; background: #ffffff1f; }
+
+
+  /* 2D callouts */
+  .callout { position: absolute; z-index: 6; width: 300px; }
+  .callout.r { text-align: right; }
+  .callout .tag { display: inline-block; font-size: 14px; font-weight: 800; letter-spacing: 3px; color: #0a0d1c; background: var(--col); padding: 5px 12px; border-radius: 999px; }
+  .callout .name { font-size: 29px; font-weight: 800; margin-top: 10px; letter-spacing: -.5px; line-height: 1.1; }
+  .callout .metric { font-size: 18px; color: #c9cff0; margin-top: 6px; line-height: 1.35; }
+  .callout .metric b { color: var(--col); font-size: 22px; }
+  svg.leaders { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+  .hubtag { position: absolute; z-index: 6; left: 600px; transform: translateX(-50%); font-size: 15px; font-weight: 800; letter-spacing: 2px; color: #0a0d1c; background: #dfe4ff; padding: 6px 14px; border-radius: 999px; box-shadow: 0 0 30px #b9c3ffaa; white-space: nowrap; }
+  footer { position: absolute; bottom: 44px; left: 0; right: 0; display: flex; justify-content: center; gap: 34px; font-size: 18px; color: var(--muted); z-index: 5; }
+  footer b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<header>
+  <div class="kicker">Generative Models · Built from scratch in PyTorch</div>
+  <h1>Four models. <span>One app.</span></h1>
+  <div class="sub">Each trained on a single GPU. No shared weights.</div>
+</header>
+
+<div class="stage">
+  <div class="world">
+    <div class="base"></div>
+    <div class="base-side s"></div>
+    <div class="base-side e"></div>
+
+    <!-- beams: hub at (380,380) to slab centres -->
+    <div class="beam" style="left:380px;top:377px;width:225px;background:linear-gradient(90deg,#c7ceff,var(--a));transform:translateZ(2px) rotate(-135deg)"></div>
+    <div class="beam" style="left:380px;top:377px;width:225px;background:linear-gradient(90deg,#c7ceff,var(--b));transform:translateZ(2px) rotate(-45deg)"></div>
+    <div class="beam" style="left:380px;top:377px;width:225px;background:linear-gradient(90deg,#c7ceff,var(--c));transform:translateZ(2px) rotate(135deg)"></div>
+    <div class="beam" style="left:380px;top:377px;width:225px;background:linear-gradient(90deg,#c7ceff,var(--d));transform:translateZ(2px) rotate(45deg)"></div>
+
+    <!-- A: MAE (top-left quadrant) -->
+    <div class="box slab" style="--h:46px;--col:var(--a);left:70px;top:70px;width:250px;height:250px;transform:translateZ(0)">
+      <div class="glow"></div>
+      <div class="side s" style="height:46px"></div>
+      <div class="side e" style="width:46px"></div>
+      <div class="top" style="transform:translateZ(46px)">
+        <!-- River tile: masked, reconstruction, original from part_a_reconstructions.png (1440x624, cells 158px) -->
+        <div class="crop" style="left:7px;top:7px;width:115px;height:115px;background-image:url(../../results/part_a_reconstructions.png);background-size:1048px 454px;background-position:-282px -33px"></div>
+        <div class="crop" style="left:128px;top:7px;width:115px;height:115px;background-image:url(../../results/part_a_reconstructions.png);background-size:1048px 454px;background-position:-282px -313px"></div>
+        <div class="crop" style="left:7px;top:128px;width:115px;height:115px;background-image:url(../../results/part_a_reconstructions.png);background-size:1048px 454px;background-position:-154px -33px"></div>
+        <div class="crop" style="left:128px;top:128px;width:115px;height:115px;background-image:url(../../results/part_a_reconstructions.png);background-size:1048px 454px;background-position:-154px -313px"></div>
+      </div>
+    </div>
+
+    <!-- B: VAE (top-right quadrant) -->
+    <div class="box slab" style="--h:46px;--col:var(--b);left:440px;top:70px;width:250px;height:250px">
+      <div class="glow"></div>
+      <div class="side s" style="height:46px"></div>
+      <div class="side e" style="width:46px"></div>
+      <div class="top" style="transform:translateZ(46px)">
+        <!-- 3x3 crop of part_b_samples.png (1344x1344, cells ~166px) -->
+        <div class="crop" style="inset:0;background-image:url(../../results/part_b_samples.png);background-size:672px 672px;background-position:-4px -4px"></div>
+      </div>
+    </div>
+
+    <!-- C: Diffusion (bottom-left quadrant) -->
+    <div class="box slab" style="--h:46px;--col:var(--c);left:70px;top:440px;width:250px;height:250px">
+      <div class="glow"></div>
+      <div class="side s" style="height:46px"></div>
+      <div class="side e" style="width:46px"></div>
+      <div class="top" style="transform:translateZ(46px)">
+        <!-- t=999, t=250, t=0 from part_c_trajectory.png (1007x168, cells 122px at x=30,528,852 y=30) -->
+        <div class="crop" style="left:7px;top:7px;width:115px;height:115px;background-image:url(../../results/part_c_trajectory.png);background-size:949px 158px;background-position:-28px -26px"></div>
+        <div class="crop" style="left:128px;top:7px;width:115px;height:115px;background-image:url(../../results/part_c_trajectory.png);background-size:949px 158px;background-position:-341px -26px"></div>
+        <div class="crop" style="left:7px;top:128px;width:115px;height:115px;background-image:url(../../results/part_c_trajectory.png);background-size:949px 158px;background-position:-651px -26px"></div>
+        <div class="crop" style="left:128px;top:128px;width:115px;height:115px;background-image:url(../../results/part_c_trajectory.png);background-size:949px 158px;background-position:-803px -26px"></div>
+        </div>
+    </div>
+
+    <!-- D: RAG (bottom-right quadrant) -->
+    <div class="box slab" style="--h:46px;--col:var(--d);left:440px;top:440px;width:250px;height:250px">
+      <div class="glow"></div>
+      <div class="side s" style="height:46px"></div>
+      <div class="side e" style="width:46px"></div>
+      <div class="top" style="transform:translateZ(46px)">
+        <div class="rag">
+          <div class="q">Q: Is drug X effective for…?</div>
+          <div class="row"><div class="n">1</div><div class="bar" style="width:120px"></div></div>
+          <div class="row"><div class="n">2</div><div class="bar" style="width:96px"></div></div>
+          <div class="row"><div class="n">3</div><div class="bar" style="width:80px"></div></div>
+          <div class="row"><div class="n">4</div><div class="bar" style="width:62px"></div></div>
+          <div class="row"><div class="n">5</div><div class="bar" style="width:48px"></div></div>
+          <div class="row" style="margin-top:14px"><div class="doc"></div></div>
+          <div class="row" style="margin-top:6px"><div class="doc" style="flex:.7"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- hub: the app -->
+    <div class="box hub" style="--h:70px;left:325px;top:325px;width:110px;height:110px">
+      <div class="side s" style="height:70px"></div><div class="side e" style="width:70px"></div><div class="top" style="transform:translateZ(70px)"></div>
+    </div>
+
+  </div>
+</div>
+
+<svg class="leaders" viewBox="0 0 1200 1200">
+  <g fill="none" stroke-width="2" stroke-dasharray="4 5">
+    <path id="LA" d="" stroke="#2dd4bf"/><path id="LB" d="" stroke="#a78bfa"/>
+    <path id="LC" d="" stroke="#fbbf24"/><path id="LD" d="" stroke="#f472b6"/>
+  </g>
+  <g id="dots"></g>
+</svg>
+<div class="callout" style="--col:var(--a);left:60px;top:250px">
+  <span class="tag">A · MAE</span>
+  <div class="name">Masked Autoencoder</div>
+  <div class="metric">Sees 25% of a satellite tile.<br><b>49.8%</b> land cover from 160 labels</div>
+</div>
+<div class="callout r" style="--col:var(--b);right:60px;top:250px">
+  <span class="tag">B · VAE</span>
+  <div class="name">Variational Autoencoder</div>
+  <div class="metric">Handwritten Urdu<br>compressed to <b>16</b> numbers</div>
+</div>
+<div class="callout" style="--col:var(--c);left:60px;bottom:120px">
+  <span class="tag">C · DDPM</span>
+  <div class="name">Diffusion Model</div>
+  <div class="metric">40 characters drawn<br>from noise in <b>1,000</b> steps</div>
+</div>
+<div class="callout r" style="--col:var(--d);right:60px;bottom:120px">
+  <span class="tag">D · RAG</span>
+  <div class="name">Retrieval + LLM</div>
+  <div class="metric">40k PubMed abstracts<br><b>86%</b> Hit@10, cited answers</div>
+</div>
+<div class="hubtag" id="hubtag">GRADIO APP</div>
+<script>
+  // anchor leaders to the rendered slab tops
+  const svg = document.querySelector('svg.leaders');
+  const tops = [...document.querySelectorAll('.slab .top')];
+  const hub = document.querySelector('.hub .top').getBoundingClientRect();
+  const ht = document.getElementById('hubtag');
+  ht.style.top = (hub.top - 46) + 'px';
+  const spec = [
+    ['LA', tops[0], c => [c.left + c.width*0.30, c.top + c.height*0.28], [150, 392], '#2dd4bf'],
+    ['LB', tops[1], c => [c.right - c.width*0.25, c.top + c.height*0.30], [1050, 418], '#a78bfa'],
+    ['LC', tops[2], c => [c.left + c.width*0.25, c.bottom - c.height*0.30], [230, 948], '#fbbf24'],
+    ['LD', tops[3], c => [c.right - c.width*0.22, c.bottom - c.height*0.35], [990, 948], '#f472b6'],
+  ];
+  const dots = document.getElementById('dots');
+  for (const [id, el, pick, [x0, y0], col] of spec) {
+    const [x1, y1] = pick(el.getBoundingClientRect());
+    document.getElementById(id).setAttribute('d', `M${x0},${y0} L${x1},${y1}`);
+    dots.insertAdjacentHTML('beforeend', `<circle cx="${x1}" cy="${y1}" r="7" fill="${col}" stroke="#0a0d1c" stroke-width="3"/>`);
+  }
+</script>
+
+<footer>
+  <span>🛰️ <b>EuroSAT</b></span>
+  <span>✍️ <b>UHaT Urdu</b></span>
+  <span>🧬 <b>BioASQ / PubMed</b></span>
+  <span>⚡ <b>Colab GPU</b></span>
+</footer>
+</body>
+</html>
