@@ -1,0 +1,4 @@
+checks passed
+alpha_bar_T: 4.035830352222547e-05
+U-Net parameters: 4028353
+noise loss: 0.9550320506095886

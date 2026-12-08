@@ -38,14 +38,18 @@ cd starter
 python check_starter.py
 ```
 
-Expect:
+Our output (Colab A100, from `starter/results/check_starter_output.txt`, download progress bars removed):
 
-- EuroSAT train `(16200, 3, 64, 64)`, test `(5400, 3, 64, 64)`
-- few-label subset 160; patches for 8 images `(8, 64, 192)`
-- UHaT train and test shapes, and 40 class names
-- BioASQ about 40181 abstracts and 707 test questions
+```
+EuroSAT train (16200, 3, 64, 64) test (5400, 3, 64, 64)
+few-label subset: 160 images; patches per image: (8, 64, 192)
+UHaT train (28328, 1, 28, 28) test (4747, 1, 28, 28) classes: 40
+class names: ['alif', 'alif mad aa', 'ayn', 'baa', 'bari yaa', 'cheey', 'choti yaa', 'daal', 'dhaal', 'faa', 'gaaf', 'ghain', 'haa1', 'haa2', 'haa3', 'hamza', 'jeem', 'kaaf', 'khaa', 'laam', 'meem', 'noon', 'noonghunna', 'paa', 'qaaf', 'raa', 'rhraa', 'seen', 'seey', 'sheen', 'swaad', 'taa', 'ttaa', 'twa', 'waw', 'zaaa', 'zaal', 'zhaa', 'zwaa', 'zwaad']
+BioASQ corpus: 40181 abstracts; test questions: 707
+example: Is capmatinib effective for glioblastoma? | relevant ids: [31776899]
+```
 
-The two grids are written to `starter/results/`.
+The two grids are written to `starter/results/` (`eurosat_examples.png`, `uhat_examples.png`).
 
 ## Train Parts A–C
 
@@ -139,3 +143,55 @@ These catch the usual bugs. Each implementation has to satisfy them.
 - The VAE's KL is never negative, and it is 0 when μ = 0 and log σ² = 0.
 - At the last diffusion step, ᾱ_T is about 4×10⁻⁵, so the image is almost pure noise.
 - Every RAG chunk is at most 150 words, every embedding has length 1, and a perfect ranking scores 1 on Hit, Recall, and MRR.
+
+Our output (Colab A100, from `results/checks_part_*.txt`):
+
+```
+$ python part_a_mae/model.py
+checks passed
+hidden patches per image: 48
+encoder 6 layers, decoder 2 layers
+classifier logits: (4, 10)
+
+$ python part_b_vae/model.py
+checks passed
+logits (4, 1, 28, 28) mu (4, 16)
+kl at N(0, I): 0.0
+
+$ python part_c_diffusion/diffusion.py
+checks passed
+alpha_bar_T: 4.035830352222547e-05
+U-Net parameters: 4028353
+noise loss: 0.9550320506095886
+
+$ python part_d_rag/checks.py
+chunks: 79332  longest chunk: 150 words (limit 150)
+chunk embedding norms: min 1.000000  max 1.000000
+question embedding norms: min 1.000000  max 1.000000
+perfect retriever: hit@1 1.0000  hit@5 1.0000  hit@10 1.0000  recall@1 1.0000  recall@5 1.0000  recall@10 1.0000  mrr@10 1.0000
+all RAG checks passed
+```
+
+The noised image at t = 999 is the last column of `results/part_c_forward_noise.png`.
+
+## Results
+
+All five tables are in [`results/tables.md`](results/tables.md). The analysis questions (E.1–E.7) are answered in [`results/analysis.md`](results/analysis.md).
+
+| Part | Headline |
+| --- | --- |
+| A. MAE | few-label test accuracy 0.498 (160 labels, 10 classes); final masked MSE 0.0066 |
+| B. VAE | test negative ELBO 130.41 nats = 106.21 reconstruction + 24.20 KL |
+| C. Diffusion | final noise MSE 0.0231; blind test pending |
+| D. RAG | Hit@10 0.861, MRR@10 0.706; ROUGE-L 0.266, citation precision 0.636, "I don't know" 16% |
+
+Figures in `results/`:
+
+| Part | Files |
+| --- | --- |
+| A | `part_a_pretrain_loss.png`, `part_a_reconstructions.png`, `part_a_confusion_matrix.png` |
+| B | `part_b_loss.png`, `part_b_reconstructions.png`, `part_b_samples.png`, `part_b_interpolation.png` |
+| C | `part_c_forward_noise.png`, `part_c_samples.png` (40 × 8), `part_c_trajectory.png`, `part_c_loss.png` |
+| D | `part_d_recall_at_k.png` |
+
+RAG samples (4.7) are in [`results/samples.md`](results/samples.md), and the retrieval failures (E.6) in [`results/part_d_retrieval_failures.md`](results/part_d_retrieval_failures.md).

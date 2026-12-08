@@ -1,0 +1,4 @@
+abstracts: 40181
+chunks: 79332
+test_questions: 707
+mean_relevant_per_question: 8.66

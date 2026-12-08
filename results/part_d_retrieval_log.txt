@@ -1,0 +1,6 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6639.51it/s]
+test questions: 707  chunks: 79332  mean relevant: 8.66
+hit@1 0.6223  hit@5 0.8161  hit@10 0.8614  recall@1 0.6223  recall@5 0.5863  recall@10 0.6024  mrr@10 0.7061
+retrieval failures (no relevant abstract in top 10): 98
+saved /content/generative-models/results/part_d_retrieval.csv and /content/generative-models/results/part_d_recall_at_k.png

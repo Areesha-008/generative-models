@@ -1,0 +1,12 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+abstracts: 40181  chunks: 79332
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6641.66it/s]
+  encoded 256/79332
+  encoded 13056/79332
+  encoded 25856/79332
+  encoded 38656/79332
+  encoded 51456/79332
+  encoded 64256/79332
+  encoded 77056/79332
+embedded in 67s
+saved /content/generative-models/part_d_rag/index/embeddings.pt (79332, 384); norms 1.000000..1.000000

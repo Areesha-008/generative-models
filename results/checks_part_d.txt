@@ -1,0 +1,7 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+chunks: 79332  longest chunk: 150 words (limit 150)
+chunk embedding norms: min 1.000000  max 1.000000
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 5380.06it/s]
+question embedding norms: min 1.000000  max 1.000000
+perfect retriever: hit@1 1.0000  hit@5 1.0000  hit@10 1.0000  recall@1 1.0000  recall@5 1.0000  recall@10 1.0000  mrr@10 1.0000
+all RAG checks passed

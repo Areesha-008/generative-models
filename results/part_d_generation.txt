@@ -1,0 +1,5 @@
+questions: 100
+rougeL_f: 0.2656
+citation_precision: 0.6364 (112/176)
+idk_rate: 0.1600
+answers_without_citation: 15

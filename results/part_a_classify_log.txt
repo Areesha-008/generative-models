@@ -1,0 +1,16 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device: cuda
+epoch   1  loss 2.5096  train acc 0.081
+epoch  20  loss 1.7293  train acc 0.475
+epoch  40  loss 1.4634  train acc 0.562
+epoch  60  loss 1.3444  train acc 0.594
+epoch  80  loss 1.2742  train acc 0.606
+epoch 100  loss 1.2255  train acc 0.619
+epoch 120  loss 1.1880  train acc 0.613
+epoch 140  loss 1.1572  train acc 0.625
+epoch 160  loss 1.1308  train acc 0.631
+epoch 180  loss 1.1074  train acc 0.644
+epoch 200  loss 1.0862  train acc 0.644
+saved /content/generative-models/part_a_mae/checkpoints/classifier_head.pt
+test accuracy: 0.4981
+saved /content/generative-models/results/part_a_confusion_matrix.png
